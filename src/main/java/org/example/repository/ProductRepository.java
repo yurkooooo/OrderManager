@@ -1,19 +1,17 @@
 package org.example.repository;
 
-import lombok.AllArgsConstructor;
 import org.example.model.Product;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-@AllArgsConstructor
 public class ProductRepository {
     private List<Product> products = new ArrayList<>();
 
 
-    public void save(Product product){
-        if(product != null && existsById(product.getProduct_id()) != true){
+    public void save(Product product) {
+        if (product != null && !existsById(product.getProduct_id())) {
             products.add(product);
         }
     }
@@ -28,30 +26,21 @@ public class ProductRepository {
     }
 
     public List <Product> findAll(){
+        List <Product> searchedProducts = new ArrayList<>();
         for(Product product : products){
-            if(products.isEmpty()){
-                System.out.println("List is empty");
-                return List.of();
-            }else{
-            return  products;
-            }
-
+            searchedProducts.add(product);
         }
-        return List.of();
+        return searchedProducts;
     }
 
     public void deleteById(long id){
-        for(Product product : products){
-            if(product.getProduct_id() == id){
-                products.remove(product);
-            }
-        }
+        products.removeIf(product -> product.getProduct_id() == id);
+
     }
 
     public boolean existsById(long id){
         for(Product product : products) {
             if (product.getProduct_id() == id) {
-                System.out.println("Product exist");
                 return true;
             }
         }
