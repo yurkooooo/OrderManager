@@ -13,7 +13,9 @@ public class ProductRepository {
 
 
     public void save(Product product){
-
+        if(product != null && existsById(product.getProduct_id()) != true){
+            products.add(product);
+        }
     }
 
     public Optional<Product> findById(long id){
