@@ -8,7 +8,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 public class CustomerRepository {
-    private List<Customer> customers = new ArrayList<>();
+    private final List<Customer> customers = new ArrayList<>();
 
     public void save(Customer customer) {
         if (customer != null

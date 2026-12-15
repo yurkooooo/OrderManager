@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Optional;
 
 public class ProductRepository {
-    private List<Product> products = new ArrayList<>();
+    private final List<Product> products = new ArrayList<>();
 
 
     public void save(Product product) {
