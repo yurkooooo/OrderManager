@@ -54,4 +54,24 @@ public class ProductService {
         return foundProduct.isProductAvailable()
                 && foundProduct.getProductQuantity() >= requestedQuantity;
     }
+
+    public boolean updateProductPrice(long productId, BigDecimal newPrice){
+        if (productId <= 0) {
+            return false;
+        }
+        if(newPrice == null || newPrice.compareTo(BigDecimal.ZERO) <= 0 ){
+            return false;
+        }
+
+        Optional<Product> product = productRepository.findById(productId);
+
+        if (product.isEmpty()) {
+            return false;
+        }
+
+        Product foundProduct = product.get();
+        foundProduct.setProductPrice(newPrice);
+        return true;
+    }
+
 }
